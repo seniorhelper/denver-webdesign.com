@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="--GE0egPYcv95sK9Qe--vkD7_sGLPe0trt_mmsZi0Rs" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://verify.authorize.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://seal-alaskaoregonwesternwashington.bbb.org https://verify.authorize.net https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://formsubmit.co https://unpkg.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self' https://formsubmit.co; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://verify.authorize.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://seal-alaskaoregonwesternwashington.bbb.org https://verify.authorize.net https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://clients.eyetoad.com https://unpkg.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self' https://clients.eyetoad.com; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
 <title>Five Free Ways to Check If Your Website Is Actually Working</title>
@@ -387,7 +387,6 @@ if('IntersectionObserver' in window&&!RM){
   function mk(){human=true;}
   window.addEventListener('pointerdown',mk,{once:true,capture:true});
   window.addEventListener('keydown',mk,{once:true,capture:true});
-  var K=['aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FqYXgv','aW5mbw==','ZXlldG9hZC5jb20='];
   function say(c,m){if(!st)return;st.className='fstat '+c;st.textContent=m;}
   function val(n){var el=f.querySelector('[name="'+n+'"]');return el?el.value.trim():null;}
   function reset(){if(btn){btn.disabled=false;btn.textContent=lbl;}}
@@ -400,9 +399,8 @@ if('IntersectionObserver' in window&&!RM){
     var body={};new FormData(f).forEach(function(v,k){if(k.charAt(0)!=='_')body[k]=String(v).trim();});
     body.page=location.pathname;
     body._subject='New lead \u2014 denver-webdesign.com'+location.pathname;
-    body._template='table';body._captcha='false';
-    var to=atob(K[1])+String.fromCharCode(64)+atob(K[2]);
-    fetch(atob(K[0])+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+    body.site='denver-webdesign.com';body._t=String(loaded);body.lead_device=window.innerWidth<760?'phone':'desktop';
+    fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};},function(){return{ok:r.ok,j:null};});})
       .then(function(x){
         if(x.ok&&x.j&&(x.j.success===true||x.j.success==='true')){f.reset();say('ok','Sent. Taking you to your confirmation\u2026');if(btn)btn.textContent='Sent';setTimeout(function(){location.href='/thank-you/';},700);}
